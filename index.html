@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Pedidos - Lanchonete</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Gestao de Lanchonete</h1>
+        </header>
+
+        <section class="card">
+            <h2>Cadastro de Produtos</h2>
+            <form id="product-form">
+                <div class="input-group">
+                    <input type="text" id="prod-name" placeholder="Nome do Produto" required>
+                    <input type="number" id="prod-price" step="0.01" placeholder="Preco (R$)" required>
+                </div>
+                <textarea id="prod-desc" placeholder="Descricao do Produto"></textarea>
+                <button type="submit" class="btn-primary">Cadastrar Produto</button>
+            </form>
+            <table id="product-table">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Preco</th>
+                        <th>Acoes</th>
+                    </tr>
+                </thead>
+                <tbody id="product-list"></tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Novo Pedido</h2>
+            <form id="order-form">
+                <input type="text" id="customer-name" placeholder="Nome do Cliente" required>
+                <div class="order-selection">
+                    <select id="select-product"></select>
+                    <button type="button" onclick="addItemToOrder()" class="btn-secondary">Adicionar Item</button>
+                </div>
+                
+                <div id="temp-items-container">
+                    <p><strong>Itens do Pedido Atual:</strong></p>
+                    <ul id="items-preview"></ul>
+                </div>
+
+                <button type="submit" class="btn-success">Finalizar e Gerar Pedido</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Historico de Pedidos</h2>
+            <div class="filters">
+                <select id="filter-status" onchange="renderOrders()">
+                    <option value="todos">Filtrar por Status</option>
+                    <option value="Em Preparo">Em Preparo</option>
+                    <option value="Pronto">Pronto</option>
+                    <option value="Entregue">Entregue</option>
+                </select>
+            </div>
+            <div id="order-list"></div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
